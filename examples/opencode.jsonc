@@ -1,0 +1,60 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  "providers": {
+    // "cfimages" is this bridge. The /images package is what gives OpenCode an
+    // image API; the chat-only openai-compatible package will NOT work here.
+    "cfimages": {
+      "name": "Cloudflare Images",
+      "env": ["CF_BRIDGE_API_KEY"],
+      "package": "@opencode/ai/providers/openai-compatible/images",
+      "settings": {
+        "baseURL": "https://cf-image-bridge.YOUR-SUBDOMAIN.workers.dev/v1",
+        "apiKey": "{file:~/.config/opencode/cf-bridge.key}"
+      },
+      "models": {
+        "flux-2-klein-9b": {
+          "modelID": "@cf/black-forest-labs/flux-2-klein-9b",
+          "name": "FLUX.2 klein 9B (Cloudflare)",
+          "type": "image",
+          "capabilities": { "input": ["text"], "output": ["image"] }
+        },
+        "flux-2-klein-4b": {
+          "modelID": "@cf/black-forest-labs/flux-2-klein-4b",
+          "name": "FLUX.2 klein 4B (Cloudflare)",
+          "type": "image",
+          "capabilities": { "input": ["text"], "output": ["image"] }
+        },
+        "flux-1-schnell": {
+          "modelID": "@cf/black-forest-labs/flux-1-schnell",
+          "name": "FLUX.1 schnell (Cloudflare)",
+          "type": "image",
+          "capabilities": { "input": ["text"], "output": ["image"] }
+        },
+        "flux-2-dev": {
+          "modelID": "@cf/black-forest-labs/flux-2-dev",
+          "name": "FLUX.2 dev (Cloudflare)",
+          "type": "image",
+          "capabilities": { "input": ["text", "image"], "output": ["image"] }
+        },
+        "leonardo-phoenix": {
+          "modelID": "@cf/leonardo/phoenix-1.0",
+          "name": "Leonardo Phoenix (Cloudflare)",
+          "type": "image",
+          "capabilities": { "input": ["text"], "output": ["image"] }
+        },
+        "leonardo-lucid": {
+          "modelID": "@cf/leonardo/lucid-origin",
+          "name": "Leonardo Lucid Origin (Cloudflare)",
+          "type": "image",
+          "capabilities": { "input": ["text"], "output": ["image"] }
+        }
+      }
+    }
+  },
+
+  // Every model / agent in OpenCode uses this image model by default.
+  "experimental": {
+    "image_generate": { "model": "cfimages/flux-2-klein-4b" }
+  }
+}
