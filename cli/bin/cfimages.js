@@ -10,10 +10,10 @@ const pkg = require("../package.json");
 const NEURONS_PER_DAY = 10000;
 
 const HELP = `
-${color.bold("cfaccounts")} — manage the Cloudflare accounts behind the OpenCode image bridge
+${color.bold("cfimages")} — manage the Cloudflare accounts behind the OpenCode image bridge
 
 ${color.bold("USAGE")}
-  cfaccounts <command> [account-id] [token] [options]
+  cfimages <command> [account-id] [token] [options]
 
 ${color.bold("COMMANDS")}
   ${color.cyan("list")}, ls                  Accounts in use, masked token, total daily neurons
@@ -34,11 +34,11 @@ ${color.bold("OPTIONS")}
   -v, --version         Show version
 
 ${color.bold("EXAMPLES")}
-  cfaccounts list
-  cfaccounts add 1a2b3c4d5e6f708192a3b4c5d6e7f809
-  echo cfat_xxx | cfaccounts add 1a2b3c... --label second
-  cfaccounts test --all
-  cfaccounts remove 2 --yes
+  cfimages list
+  cfimages add 1a2b3c4d5e6f708192a3b4c5d6e7f809
+  echo cfat_xxx | cfimages add 1a2b3c... --label second
+  cfimages test --all
+  cfimages remove 2 --yes
 
 ${ui.note("Each account adds its own free 10,000 Neurons/day. The bridge rotates over")}
 ${ui.note("them automatically, so one failing account falls through to the next.")}
@@ -102,7 +102,7 @@ function commandList(opts) {
 
   if (!accounts.length) {
     console.log(ui.warn("No accounts configured."));
-    console.log(ui.note(`Add one:  cfaccounts add <account-id>   (file: ${accountsPath()})`));
+    console.log(ui.note(`Add one:  cfimages add <account-id>   (file: ${accountsPath()})`));
     return 0;
   }
 
@@ -115,7 +115,7 @@ function commandList(opts) {
 }
 
 async function commandAdd(accountId, inlineToken, opts) {
-  if (!accountId) return fail("Missing <account-id>. Run 'cfaccounts help add'.");
+  if (!accountId) return fail("Missing <account-id>. Run 'cfimages help add'.");
 
   let token = inlineToken;
   if (token === undefined) token = await ui.promptHidden(`Workers AI:Read token for ${color.bold(accountId)}: `);
@@ -152,7 +152,7 @@ async function commandAdd(accountId, inlineToken, opts) {
     if (!opts.json) console.log(ui.info("Redeploying the bridge…"));
     deploy();
   } else if (!opts.json) {
-    console.log(ui.warn("Skipped deploy (--no-deploy). Run 'cfaccounts deploy' to apply."));
+    console.log(ui.warn("Skipped deploy (--no-deploy). Run 'cfimages deploy' to apply."));
   }
   return 0;
 }
@@ -221,7 +221,7 @@ async function main() {
   try {
     parsed = parseArgs(process.argv.slice(2));
   } catch (e) {
-    return fail(e.message + "\nRun 'cfaccounts --help' for usage.", 2);
+    return fail(e.message + "\nRun 'cfimages --help' for usage.", 2);
   }
   const { opts, positional } = parsed;
 
@@ -254,7 +254,7 @@ async function main() {
       console.log(opts.json ? JSON.stringify({ file: accountsPath(), dir: bridgeDir() }, null, 2) : accountsPath());
       return 0;
     default:
-      return fail(`Unknown command: ${command}\nRun 'cfaccounts --help' for usage.`, 2);
+      return fail(`Unknown command: ${command}\nRun 'cfimages --help' for usage.`, 2);
   }
 }
 

@@ -26,7 +26,7 @@ On top of that, OpenCode's chat-only provider package (`@opencode/ai/providers/o
 This project fills both gaps:
 
 1. A **Cloudflare Worker** that exposes the exact OpenAI images shape and forwards to Workers AI.
-2. A **CLI** (`cfaccounts`) that registers Cloudflare accounts and **rotates** over them, so the free 10,000 Neurons/day of every account is used before you ever pay.
+2. A **CLI** (`cfimages`) that registers Cloudflare accounts and **rotates** over them, so the free 10,000 Neurons/day of every account is used before you ever pay.
 
 Result: ask **any** model in OpenCode to generate an image, and it lands on Cloudflare for free.
 
@@ -54,7 +54,7 @@ When one account runs out of its daily Neurons, the Worker **falls through to th
 | 💸 **Free** | 10,000 Neurons/day per Cloudflare account, no credit card |
 | 🔁 **Multi-account rotation** | Add accounts; they are used round-robin with automatic failover |
 | 🧩 **Zero OpenCode friction** | Any agent/model uses images automatically via one config line |
-| 🛠️ **CLI managed** | `cfaccounts add` verifies a token, stores it and redeploys in one step |
+| 🛠️ **CLI managed** | `cfimages add` verifies a token, stores it and redeploys in one step |
 | 🎨 **6 models** | FLUX.2 klein 9B/4B, FLUX.2 dev, FLUX.1 schnell, Leonardo Phoenix/Lucid |
 
 ## Models & daily limits
@@ -106,13 +106,13 @@ cp examples/bridge.config.json bridge.config.json
 
 ```bash
 cd cli
-npm link        # exposes the global `cfaccounts` command
+npm link        # exposes the global `cfimages` command
 ```
 
 ### 5. Add a Cloudflare account (verifies + deploys)
 
 ```bash
-cfaccounts add <ACCOUNT_ID>            # prompts for the Workers AI:Read token
+cfimages add <ACCOUNT_ID>            # prompts for the Workers AI:Read token
 ```
 
 That single command **verifies the token against Workers AI, writes `accounts.json`, and redeploys the bridge**. Add more accounts the same way; the quota stacks.
@@ -158,10 +158,10 @@ Merge [`examples/opencode.jsonc`](examples/opencode.jsonc) into your `~/.config/
 
 Restart OpenCode, then just ask any model to *"generate an image of …"*. To change the model or the daily budget, edit the single `experimental.image_generate.model` line.
 
-## CLI reference — `cfaccounts`
+## CLI reference — `cfimages`
 
 ```
-cfaccounts <command> [account-id] [token] [options]
+cfimages <command> [account-id] [token] [options]
 ```
 
 | Command | Description |
@@ -177,12 +177,12 @@ cfaccounts <command> [account-id] [token] [options]
 **Options:** `-l/--label <name>` · `--no-deploy` · `--force` · `-y/--yes` · `-j/--json` · `-h/--help` · `-v/--version`
 
 ```bash
-cfaccounts list
-cfaccounts add 1a2b3c4d5e6f...                     # hidden prompt for the token
-echo cfat_xxx | cfaccounts add 9f8e7d... --label second
-cfaccounts test --all
-cfaccounts remove 2 --yes
-cfaccounts deploy
+cfimages list
+cfimages add 1a2b3c4d5e6f...                     # hidden prompt for the token
+echo cfat_xxx | cfimages add 9f8e7d... --label second
+cfimages test --all
+cfimages remove 2 --yes
+cfimages deploy
 ```
 
 `add`/`test` call Cloudflare's model search endpoint, which spends **no** Neurons.
@@ -193,8 +193,8 @@ cfaccounts deploy
 opencode-cloudflare-images/
 ├─ worker.js               # the bridge (OpenAI images API -> Workers AI)
 ├─ deploy.mjs              # uploads worker.js + its bindings
-├─ cli/                    # the `cfaccounts` package
-│  ├─ bin/cfaccounts.js
+├─ cli/                    # the `cfimages` package
+│  ├─ bin/cfimages.js
 │  ├─ lib/accounts.js      # accounts.json + token verification
 │  └─ test/selfcheck.js
 ├─ examples/

@@ -1,5 +1,5 @@
 {
-  "name": "opencode-cfaccounts",
+  "name": "opencode-cfimages",
   "version": "1.0.0",
   "description": "Manage the Cloudflare accounts behind the OpenCode image bridge: add a token, list, test and redeploy from any shell.",
   "keywords": [
@@ -14,7 +14,7 @@
   "author": "MohammedDev69",
   "type": "commonjs",
   "bin": {
-    "cfaccounts": "bin/cfaccounts.js"
+    "cfimages": "bin/cfimages.js"
   },
   "files": [
     "bin/",

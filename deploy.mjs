@@ -37,7 +37,7 @@ if (!account || !deployToken) {
   );
 }
 if (!accounts.length) {
-  throw new Error("accounts.json is empty. Add one with:  cfaccounts add <account-id>");
+  throw new Error("accounts.json is empty. Add one with:  cfimages add <account-id>");
 }
 if (generated) {
   console.log("No authToken configured — generated one. Save it in bridge.config.json and in the client key file:");
